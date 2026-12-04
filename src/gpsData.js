@@ -43,6 +43,12 @@ export const GPS_SESSIONS = [
     detail: 'Mathare United Women FC 0–0 Shabana Starlets FC · 2 athletes tracked',
     status: 'completed',
   },
+  {
+    title: 'Session 06 — Trinity Starlets vs Mathare United Women',
+    date: '2026-11-21',
+    detail: 'Trinity Starlets 0–1 Mathare United Women FC · 2 athletes tracked',
+    status: 'completed',
+  },
 ];
 
 export const GPS_METRICS = [
@@ -207,6 +213,30 @@ export const GPS_SESSION_STATS = {
       accelerations: 225,
       decelerations: 188,
       workload: 262.29,
+    },
+  },
+
+  // Iddah Adhiambo was not tracked in this match.
+  '2026-11-21': {
+    'marline-atieno': {
+      ...empty(),
+      distance_km: 7.61,
+      max_speed_kmh: 25.98,
+      peak_accel_ms2: 5.2,
+      sprints: 15,
+      accelerations: 146,
+      decelerations: 137,
+      workload: 86.57,
+    },
+    'veronicah-nyambura': {
+      ...empty(),
+      distance_km: 9.48,
+      max_speed_kmh: 29.58,
+      peak_accel_ms2: 5.5,
+      sprints: 54,
+      accelerations: 169,
+      decelerations: 167,
+      workload: 244.68,
     },
   },
 };
