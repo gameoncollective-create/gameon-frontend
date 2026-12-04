@@ -37,6 +37,12 @@ export const GPS_SESSIONS = [
     detail: 'Zetech Sparks vs Mathare United Women FC · 2 athletes tracked',
     status: 'completed',
   },
+  {
+    title: 'Session 05 — Mathare United Women vs Shabana Starlets',
+    date: '2026-11-15',
+    detail: 'Mathare United Women FC 0–0 Shabana Starlets FC · 2 athletes tracked',
+    status: 'completed',
+  },
 ];
 
 export const GPS_METRICS = [
@@ -44,7 +50,6 @@ export const GPS_METRICS = [
   { key: 'm_per_min', label: 'Distance per minute', unit: 'm/min' },
   { key: 'max_speed_kmh', label: 'Max speed', unit: 'km/h' },
   { key: 'peak_accel_ms2', label: 'Peak acceleration', unit: 'm/s²' },
-  { key: 'hsr_m', label: 'High-speed running', unit: 'm' },
   { key: 'sprints', label: 'Sprints', unit: '' },
   { key: 'accelerations', label: 'Accelerations', unit: '' },
   { key: 'decelerations', label: 'Decelerations', unit: '' },
@@ -57,7 +62,6 @@ const empty = () => ({
   m_per_min: null,
   max_speed_kmh: null,
   peak_accel_ms2: null,
-  hsr_m: null,
   sprints: null,
   accelerations: null,
   decelerations: null,
@@ -131,7 +135,6 @@ export const GPS_SESSION_STATS = {
   },
 
   // Marline Atieno was not tracked in this match.
-  // High-speed running not yet confirmed.
   '2026-10-24': {
     'veronicah-nyambura': {
       ...empty(),
@@ -180,6 +183,30 @@ export const GPS_SESSION_STATS = {
       decelerations: 50,
       workload: 120.65,
       duration_min: 60,
+    },
+  },
+
+  // Iddah Adhiambo was not tracked in this match.
+  '2026-11-15': {
+    'marline-atieno': {
+      ...empty(),
+      distance_km: 7.73,
+      max_speed_kmh: 26.86,
+      peak_accel_ms2: 4.7,
+      sprints: 24,
+      accelerations: 161,
+      decelerations: 141,
+      workload: 107.05,
+    },
+    'veronicah-nyambura': {
+      ...empty(),
+      distance_km: 9.55,
+      max_speed_kmh: 28.76,
+      peak_accel_ms2: 5.0,
+      sprints: 50,
+      accelerations: 225,
+      decelerations: 188,
+      workload: 262.29,
     },
   },
 };
@@ -256,7 +283,6 @@ export const GPS_STATS = Object.fromEntries(
 
           peak_accel_ms2: maxVerified(records, 'peak_accel_ms2'),
 
-          hsr_m: sumVerified(records, 'hsr_m'),
           sprints: sumVerified(records, 'sprints'),
           accelerations: sumVerified(records, 'accelerations'),
           decelerations: sumVerified(records, 'decelerations'),
