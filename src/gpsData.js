@@ -123,6 +123,7 @@ export const GPS_SESSION_STATS = {
       max_speed_kmh: 26.27,
       peak_accel_ms2: 5.2,
       workload: 127.36,
+      duration_min: 90,
     },
     'veronicah-nyambura': {
       ...empty(),
@@ -130,6 +131,7 @@ export const GPS_SESSION_STATS = {
       max_speed_kmh: 27.81,
       peak_accel_ms2: 4.9,
       workload: 239.45,
+      duration_min: 90,
     },
     'iddah-adhiambo': {
       ...empty(),
@@ -203,6 +205,7 @@ export const GPS_SESSION_STATS = {
       accelerations: 161,
       decelerations: 141,
       workload: 107.05,
+      duration_min: 90,
     },
     'veronicah-nyambura': {
       ...empty(),
@@ -213,6 +216,7 @@ export const GPS_SESSION_STATS = {
       accelerations: 225,
       decelerations: 188,
       workload: 262.29,
+      duration_min: 90,
     },
   },
 
@@ -227,6 +231,7 @@ export const GPS_SESSION_STATS = {
       accelerations: 146,
       decelerations: 137,
       workload: 86.57,
+      duration_min: 90,
     },
     'veronicah-nyambura': {
       ...empty(),
@@ -237,6 +242,7 @@ export const GPS_SESSION_STATS = {
       accelerations: 169,
       decelerations: 167,
       workload: 244.68,
+      duration_min: 90,
     },
   },
 };
