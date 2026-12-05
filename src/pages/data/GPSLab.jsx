@@ -104,7 +104,6 @@ function summaryLabel(metric) {
 // Metrics that can be added across matches.
 const SUM_METRICS = [
   'distance_km',
-  'hsr_m',
   'sprints',
   'accelerations',
   'decelerations',
@@ -119,16 +118,19 @@ const MAX_METRICS = [
 ];
 
 // Calculate combined statistics.
-// A total is shown only when every completed match
+// Only matches the athlete was tracked in are counted.
+// A total is shown only when every one of those matches
 // has a verified reading for that metric.
 function combinedStats(slug) {
   const completedSessions = GPS_SESSIONS.filter(
     session => session.status === 'completed'
   );
 
-  const records = completedSessions.map(
-    session => GPS_SESSION_STATS[session.date]?.[slug]
-  );
+  const records = completedSessions
+    .map(
+      session => GPS_SESSION_STATS[session.date]?.[slug]
+    )
+    .filter(Boolean);
 
   const result = {};
 
@@ -380,9 +382,10 @@ export default function GPSLab() {
                 ? ' active'
                 : '')
             }
-            onClick={() =>
-              setSlug(a.slug)
-            }
+            onClick={() => {
+              setSlug(a.slug);
+              setSelectedMatch('all');
+            }}
           >
             <span className="gps-pick-photo">
               <FallbackImage
@@ -513,7 +516,7 @@ export default function GPSLab() {
                 All Matches
               </button>
 
-              {completedSessions.map(
+              {athleteSessions.map(
                 session => {
                   const active =
                     selectedMatch ===
@@ -586,7 +589,13 @@ export default function GPSLab() {
               )}
 
               <div className="gps-metric-grid">
-                {GPS_METRICS.map(metric => {
+                {GPS_METRICS.filter(
+                  m =>
+                    displayedStats[m.key] !==
+                      null &&
+                    displayedStats[m.key] !==
+                      undefined
+                ).map(metric => {
                   const value =
                     displayedStats[
                       metric.key
@@ -632,12 +641,9 @@ export default function GPSLab() {
                   lineHeight: 1.6,
                 }}
               >
-                — means a measurement has not
-                been verified for the selected
-                period. Combined totals are
-                shown only when every recorded
-                match has that measurement.
-                Acceleration and deceleration
+                Combined totals are shown only
+                when every recorded match has
+                that measurement. Acceleration and deceleration
                 counts use the tracking system's
                 configured zones.
               </p>
@@ -660,7 +666,7 @@ export default function GPSLab() {
 
       <div>
         {GPS_SESSIONS.length ? (
-          GPS_SESSIONS.map(
+          athleteSessions.map(
             (session, index) => {
               const d = daysUntil(
                 session.date
@@ -784,4 +790,3 @@ export default function GPSLab() {
     </>
   );
 }
-
